@@ -54,8 +54,8 @@ Everything else has a default in `app/config.py`. Add a variable in Render only 
 
 | Variable | Default |
 |---|---|
-| `USD_KES_RATE` | `129.5` |
-| `MIN_DEPOSIT_USD` / `MAX_DEPOSIT_USD` | `5` / `10000` |
+| `USD_KES_RATE` | `130.01` |
+| `MIN_DEPOSIT_USD` / `MAX_DEPOSIT_USD` | `2` / `10000` |
 | `MIN_WITHDRAW_USD` / `WITHDRAW_FEE_USD` | `5` / `1` |
 | `CARD_FEE_PCT` | `1.5` |
 | `MPESA_PROVIDER` | `payhero`. Set to `kora` to try Kora first (Kora must enable API mobile money on the account) |
@@ -186,10 +186,10 @@ Amounts on the handset are KSh cents. The admin site's wallet routes are `GET/PO
 
 | Rule | |
 |---|---|
-| Minimum deposit $5 | |
+| Minimum deposit $2 | |
 | Minimum withdrawal $5, with the $1 fee on top ($6 leaves the balance) | |
 | Card deposits keep 1.5% | |
-| M-Pesa amounts at KSh 129.5 to $1 | Deposits round the shillings up, withdrawals round them down |
+| M-Pesa amounts at KSh 130.01 to $1 | Deposits round the shillings up, withdrawals round them down |
 | Withdrawals only to verified methods | An M-Pesa number verifies on its first successful deposit; bank and USDT are verified by hand (`sql/admin/payment_methods.sql`); cards cannot receive withdrawals |
 
 Every balance change is one SQL statement that also moves the transaction out of its open state, so a callback that arrives twice, or races a status check, settles the payment once.
