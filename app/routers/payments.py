@@ -98,7 +98,8 @@ def public(t: dict) -> dict:
 def _deposit_amount(value: float) -> Decimal:
     s = get_settings()
     amount = usd(value)
-    if amount < usd(s.min_deposit_usd):
+    # MIN_DEPOSIT_USD=0 turns the server's minimum off: the site in front decides its own
+    if s.min_deposit_usd > 0 and amount < usd(s.min_deposit_usd):
         raise HTTPException(status_code=400, detail=f"The minimum deposit is ${s.min_deposit_usd:,.2f}.")
     if amount > usd(s.max_deposit_usd):
         raise HTTPException(status_code=400, detail=f"The most you can deposit at once is ${s.max_deposit_usd:,.2f}.")
@@ -380,7 +381,8 @@ async def withdraw(body: Withdrawal, user: AuthUser = Depends(current_user)):
     p = await profiles.for_user(user)
     amount = usd(body.amount_usd)
     fee = usd(s.withdraw_fee_usd)
-    if amount < usd(s.min_withdraw_usd):
+    # MIN_WITHDRAW_USD=0 turns the server's minimum off, as for deposits
+    if s.min_withdraw_usd > 0 and amount < usd(s.min_withdraw_usd):
         raise HTTPException(status_code=400,
                             detail=f"The minimum withdrawal is ${s.min_withdraw_usd:,.2f}, plus the ${fee} fee.")
     total = amount + fee

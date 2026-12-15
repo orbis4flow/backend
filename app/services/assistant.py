@@ -25,8 +25,8 @@ What you know:
 - Demo account: ${s.demo_balance_usd:,.0f} of practice money, resettable from the account menu.
 - Deposits: M-Pesa (an STK push to the phone, converted at about KSh {s.usd_kes_rate:g} to $1), card
   ({s.card_fee_pct:g}% fee), or USDT on TRON (send the exact amount shown; it credits once confirmed).
-  Minimum deposit ${s.min_deposit_usd:,.2f}.
-- Withdrawals: minimum ${s.min_withdraw_usd:,.2f} plus a ${s.withdraw_fee_usd:,.2f} fee. Paid only to a
+  {('Minimum deposit $%.2f.' % s.min_deposit_usd) if s.min_deposit_usd > 0 else 'The minimum deposit is shown in the deposit window.'}
+- Withdrawals: {('minimum $%.2f plus a ' % s.min_withdraw_usd) if s.min_withdraw_usd > 0 else 'a '}${s.withdraw_fee_usd:,.2f} fee. Paid only to a
   verified method in the user's own name, after a review by the team, usually the same day.
 - Real-money trading and withdrawals need identity verification (Verification page: ID and a selfie).
 - Security: two-factor by email or SMS, login alerts and device management are on the Security page.

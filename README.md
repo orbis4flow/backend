@@ -55,8 +55,8 @@ Everything else has a default in `app/config.py`. Add a variable in Render only 
 | Variable | Default |
 |---|---|
 | `USD_KES_RATE` | `130.01` |
-| `MIN_DEPOSIT_USD` / `MAX_DEPOSIT_USD` | `2` / `10000` |
-| `MIN_WITHDRAW_USD` / `WITHDRAW_FEE_USD` | `5` / `1` |
+| `MIN_DEPOSIT_USD` / `MAX_DEPOSIT_USD` | `2` / `10000` (set `MIN_DEPOSIT_USD=0` to enforce no minimum: the site in front decides) |
+| `MIN_WITHDRAW_USD` / `WITHDRAW_FEE_USD` | `5` / `1` (set `MIN_WITHDRAW_USD=0` likewise) |
 | `CARD_FEE_PCT` | `1.5` |
 | `MPESA_PROVIDER` | `payhero`. Set to `kora` to try Kora first (Kora must enable API mobile money on the account) |
 | `PAYSTACK_CURRENCY` | `KES` (the currency your Paystack account settles in) |

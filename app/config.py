@@ -26,11 +26,11 @@ class Settings(BaseSettings):
 
     # ---------------------------------------------------------- money ---
     usd_kes_rate: float = 130.01                  # what M-Pesa amounts are converted at
-    min_deposit_usd: float = 2.0
+    min_deposit_usd: float = 2.0                  # 0 = the API enforces no minimum (the UI in front decides)
     deposit_expire_s: int = 120                   # an M-Pesa prompt deposit unfinished this long is deleted
     checkout_expire_s: int = 900                  # the same for a payment page (card, Kora checkout), filled in elsewhere
     max_deposit_usd: float = 10000.0
-    min_withdraw_usd: float = 5.0
+    min_withdraw_usd: float = 5.0                 # 0 = the API enforces no minimum (the UI in front decides)
     withdraw_fee_usd: float = 1.0                 # charged on top of the amount withdrawn
     card_fee_pct: float = 1.5                     # kept from card deposits, as the UI shows
     demo_balance_usd: float = 10000.0
