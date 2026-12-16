@@ -50,7 +50,7 @@ def test_codes_avoid_lookalikes():
 
 
 def test_tron_address():
-    assert util.TRON_ADDRESS.fullmatch("TXqLJrvZc9ouyVPai66WR55dvDVetR83BH")
+    assert util.TRON_ADDRESS.fullmatch("TQj1U9ni82vRkCoEkfxDCzfF9nFuedfGgn")
     assert not util.TRON_ADDRESS.fullmatch("0xabc")
 
 

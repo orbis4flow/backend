@@ -122,7 +122,7 @@ Free, on TronGrid. A deposit request gets its own exact amount (50.37 USDT for a
 
 | Variable | |
 |---|---|
-| `USDT_DEPOSIT_ADDRESS` | **your** TRON wallet address. The default is the one that was in the UI; make sure it is a wallet obisflow controls. |
+| `USDT_DEPOSIT_ADDRESS` | TRON address monitored for incoming USDT. The default is ZenyTrade's displayed Bybit deposit address; a deployment environment override takes precedence. Ensure the address accepts USDT on TRC-20. |
 | `TRONGRID_API_KEY` | optional, free at trongrid.io; raises the rate limit |
 | `USDT_REQUEST_MINUTES` | how long a request stays open, default 120 |
 

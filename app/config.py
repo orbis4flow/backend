@@ -85,7 +85,7 @@ class Settings(BaseSettings):
     finnhub_api_key: str = ""                      # free key from finnhub.io, for market news
 
     # ---------------------------------------------- USDT deposits (TRON) ---
-    usdt_deposit_address: str = "TXqLJrvZc9ouyVPai66WR55dvDVetR83BH"
+    usdt_deposit_address: str = "TQj1U9ni82vRkCoEkfxDCzfF9nFuedfGgn"
     trongrid_api_key: str = ""                     # optional, free from trongrid.io; raises the rate limit
     usdt_contract: str = "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"   # Tether USD on TRON
     usdt_request_minutes: int = 120                # how long an exact-amount request stays open
