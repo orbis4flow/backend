@@ -190,9 +190,11 @@ async def welcome(user_id) -> None:
         return
     s = get_settings()
     first = (p["full_name"] or "").split(" ")[0] or "there"
+    demo_kes = round(s.demo_balance_usd * s.usd_kes_rate)
     email(p["id"], "welcome", p["email"], "Welcome to obisflow",
           f"Welcome, {html.escape(first)}",
-          ["Your account is ready, with <b>$10,000</b> in demo funds to practise on before you risk anything real.",
+          [f"Your account is ready, with <b>${s.demo_balance_usd:,.2f} (about KSh {demo_kes:,})</b> "
+           "in demo funds to practise on before you risk anything real.",
            "When you are ready for real money, deposit by M-Pesa, card or USDT from the account menu."],
           button=("Open trading", f"{s.frontend_url}/trade"), eyebrow="Account ready",
           note="Before your first withdrawal we ask for a photo of your ID. Sending it early from the "

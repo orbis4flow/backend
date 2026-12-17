@@ -33,7 +33,7 @@ class Settings(BaseSettings):
     min_withdraw_usd: float = 5.0                 # 0 = the API enforces no minimum (the UI in front decides)
     withdraw_fee_usd: float = 1.0                 # charged on top of the amount withdrawn
     card_fee_pct: float = 1.5                     # kept from card deposits, as the UI shows
-    demo_balance_usd: float = 10000.0
+    demo_balance_usd: float = 76.92                 # about KSh 10,000 at the configured exchange rate
 
     # ---------------------------------------------------------- M-Pesa ---
     mpesa_provider: str = "payhero"               # "payhero": PayHero only; "kora": Kora push → Kora checkout → PayHero

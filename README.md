@@ -227,7 +227,7 @@ All JSON. Signed-in routes take `Authorization: Bearer <access_token>`. Errors a
 | POST | `/trades/{ref}/sell` | sells an open contract back for 75% of the stake |
 | GET | `/trades/open`, `/trades/closed`, `/trades/stats` | positions and their breakdown |
 | GET | `/reports/profit`, `/confirmations` | the profit table and trade confirmations pages |
-| POST | `/accounts/demo/reset` | tops the demo balance back up to $10,000 once nothing is open on it |
+| POST | `/accounts/demo/reset` | tops the demo balance back up to the configured demo amount once nothing is open on it |
 | POST | `/payments/deposit/usdt` | `{amount_usd}` → `{address, amountUsdt, expiresAt, reference}`: the exact amount to send |
 | GET | `/news`, `/calendar?range=today\|tomorrow\|week` | market news and the economic calendar (public) |
 | GET | `/referrals/earnings` | weeks, paid and pending |
