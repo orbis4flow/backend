@@ -61,6 +61,17 @@ def test_mpesa_defaults_to_kora():
     assert Settings(_env_file=None, mpesa_provider="kora").mpesa_uses_kora
 
 
+@pytest.mark.parametrize("origin", ["https://zenytrade.com", "https://www.zenytrade.com"])
+def test_zenytrade_price_preflight(origin):
+    response = client.options("/prices/history?symbol=EUR%2FUSD&seconds=900", headers={
+        "Origin": origin,
+        "Access-Control-Request-Method": "GET",
+        "Access-Control-Request-Headers": "authorization",
+    })
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == origin
+
+
 def test_kora_status_words():
     assert kora.status_says({"status": "success"}) == "success"
     assert kora.status_says({"status": "failed"}) == "failed"

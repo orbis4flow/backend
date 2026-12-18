@@ -60,7 +60,7 @@ Everything else has a default in `app/config.py`. Add a variable in Render only 
 | `CARD_FEE_PCT` | `1.5` |
 | `MPESA_PROVIDER` | `payhero`. Set to `kora` to try Kora first (Kora must enable API mobile money on the account) |
 | `PAYSTACK_CURRENCY` | `KES` (the currency your Paystack account settles in) |
-| `CORS_ORIGINS` | none. `FRONTEND_URL` is always allowed; add others (a `www.` address, a Vercel preview) comma separated |
+| `CORS_ORIGINS` | none. `FRONTEND_URL` and ZenyTrade's production domains are always allowed; add others (a Vercel preview) comma separated |
 | `SUPABASE_JWT_SECRET` | none. Only for projects still on the legacy JWT secret |
 
 ## 4 · Kora (M-Pesa deposits, the default)

@@ -106,7 +106,9 @@ class Settings(BaseSettings):
     @property
     def cors_list(self) -> list[str]:
         items = [o.strip().rstrip("/") for o in self.cors_origins.split(",") if o.strip()]
-        for extra in (self.frontend_url, self.admin_url.rstrip("/")):
+        # The ZenyTrade frontend shares the same auth and price-feed API.
+        for extra in (self.frontend_url, self.admin_url.rstrip("/"),
+                      "https://zenytrade.com", "https://www.zenytrade.com"):
             if extra and extra not in items:
                 items.append(extra)
         return items
